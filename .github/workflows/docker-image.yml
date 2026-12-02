@@ -223,7 +223,8 @@ jobs:
         if: steps.mode.outputs.multi == 'true'
         run: |
           set -euo pipefail
-          VER="$(npm view @deepseek-ai/dsh dist-tags.next 2>/dev/null || true)"
+          #VER="$(npm view @deepseek-ai/dsh dist-tags.next 2>/dev/null || true)"
+          VER="$(npm view @deepseek-ai/dsh dist-tags.alpha 2>/dev/null || true)"
           VER="$(printf '%s' "$VER" | tr -d '[:space:]' | sed -E 's/^[._-]+//; s/[._-]+$//')"
           if [ -z "$VER" ]; then
             VER="$(date +%Y%m%d)"
